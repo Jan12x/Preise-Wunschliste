@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preisübersicht: Gehäuse, SSD, Lüfter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--surface:#ffffff;--ink:#12171f;--muted:#5b6573;--line:#d5dbe3;--accent:#1747d6;--good:#17713e;--warn:#a85a00;--tag:#e4eaf6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--surface:#18202a;--ink:#eaeff6;--muted:#9aa6b6;--line:#2b3644;--accent:#7ea2ff;--good:#58c98a;--warn:#f0a350;--tag:#22304a}}
+:root[data-theme="dark"]{--bg:#0f141b;--surface:#18202a;--ink:#eaeff6;--muted:#9aa6b6;--line:#2b3644;--accent:#7ea2ff;--good:#58c98a;--warn:#f0a350;--tag:#22304a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:780px;margin:0 auto;padding:32px 18px 48px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2.sec{font-size:1.25rem;margin:34px 0 10px}
+.sub{color:var(--muted);margin:0 0 20px}
+.pp{display:flex;gap:10px;align-items:flex-start;background:var(--tag);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:.93rem}
+.pp input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start}
+.item input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent)}
+.item h3{font-size:1.1rem;margin:0}
+.spec{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+.price{text-align:right}
+.price b{font-size:1.6rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.price s,.price small{display:block;color:var(--muted);font-size:.9rem}
+.price small{color:var(--good);font-weight:600}
+.meta{grid-column:2 / 4;display:flex;flex-wrap:wrap;gap:8px;font-size:.88rem}
+.pill{background:var(--tag);border-radius:999px;padding:2px 10px}
+.ok{color:var(--good)}.late{color:var(--warn)}
+.notes{grid-column:2 / 4;color:var(--muted);font-size:.9rem;margin:6px 0 0}
+details{grid-column:1 / 4;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+.total{background:var(--ink);color:var(--bg);border-radius:10px;padding:20px;margin-top:22px}
+.total .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
+.total .big{font-size:1.9rem;font-weight:700;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);margin-top:8px;padding-top:10px}
+figure{margin:0}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:6px}
+svg.ch{width:100%;height:auto;display:block}
+.ch .g{stroke:var(--line);stroke-width:1}
+.ch text{fill:var(--muted);font-size:11px;font-family:inherit}
+.ch .l1{stroke:var(--accent);fill:none;stroke-width:2.5}
+.ch .d1{fill:var(--accent)}
+.ch .d2{fill:var(--surface);stroke:var(--warn);stroke-width:2.5}
+.ch .t1{fill:var(--ink);font-weight:600}
+.ch .t2{fill:var(--warn);font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--accent)}
+.legend i.o{background:var(--surface);border:2.5px solid var(--warn)}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:520px){.item{grid-template-columns:auto 1fr}.price{grid-column:2;text-align:left}.meta,.notes{grid-column:1 / 3}details{grid-column:1 / 3}}
+</style>
+</head>
+<body>
+<main>
+<h1>Preisübersicht</h1>
+<p class="sub">Gehäuse, SSD, Lüfter, Tastatur und Maus, mit Alternativen und Preisverlauf. Stand 27.11.2026.</p>
+
+<label class="pp"><input type="checkbox" id="pp" checked><span><b>Black-November-PayPal-Aktion einrechnen (−10 € beim Gehäuse).</b> Der Rabatt gilt nur bei Zahlung per PayPal und nur bei Artikeln mit dem Aktionshinweis. Ob das Gehäuse gekennzeichnet ist, konnte ich nicht prüfen, bitte im Warenkorb kontrollieren. Die Aktion läuft bis 30.11.</span></label>
+
+<div class="card item">
+<input type="checkbox" class="sel" data-price="129.90" data-pp="10" checked aria-label="Light Base 600 LX in die Summe einrechnen">
+<div><h3>be quiet! Light Base 600 LX</h3><p class="spec">Tower-Gehäuse, schwarz, ATX, 2× Tempered Glass</p></div>
+<div class="price"><b id="p1">129,90 €</b><s>statt 184,90 €</s><small id="p1n">inkl. 10 € PayPal-Rabatt</small></div>
+<div class="meta"><span class="pill ok">Sofort verfügbar</span><span class="pill">B-Ware bei Alternate: 105,90 €</span></div>
+<p class="notes">Vier Light Wings LX Lüfter sind schon eingebaut, bis zu 10 sind möglich.</p>
+<details><summary>Alternativen bei anderen Shops</summary>
+<div class="scroll"><table>
+<tr><th>Shop</th><th>Preis</th><th>Hinweis</th></tr>
+<tr><td>Alternate</td><td class="n">129,90 €</td><td>119,90 € mit PayPal-Aktion, Versand ab 7,99 €</td></tr>
+<tr><td>Mindfactory</td><td class="n">129,89 €</td><td>Stand 10.11., Versand beim Shop prüfen</td></tr>
+<tr><td>Amazon.de</td><td class="n">138,66 €</td><td>älterer Preisstand</td></tr>
+<tr><td>Cyberport</td><td class="n">144,90 €</td><td>älterer Stand, +6,99 € Versand</td></tr>
+<tr><td>Caseking</td><td class="n">146,11 €</td><td>älterer Stand, +5,99 € Versand</td></tr>
+<tr><td>notebooksbilliger.de</td><td class="n">146,37 €</td><td>älterer Stand, +4,99 € Versand</td></tr>
+<tr><td>eBay</td><td class="n">–</td><td><a href="https://www.ebay.de/sch/i.html?_nkw=be+quiet+Light+Base+600+LX+schwarz+BGW67&amp;LH_ItemCondition=1000" rel="noopener" target="_blank">Neuware ansehen</a>. Auf Händler in Deutschland mit Rückgabe achten.</td></tr>
+</table></div></details>
+</div>
+
+<div class="card item">
+<input type="checkbox" class="sel" data-price="277.00" checked aria-label="Kioxia Exceria Basic in die Summe einrechnen">
+<div><h3>Kioxia Exceria Basic, 2 TB</h3><p class="spec">M.2 2280, PCIe 4.0 x4, NVMe (LSF10Z002TG8)</p></div>
+<div class="price"><b>277,00 €</b></div>
+<div class="meta"><span class="pill ok">Sofort verfügbar</span><span class="pill">Günstigster Preis im Vergleich: 249,00 € (24.11.)</span></div>
+<details><summary>Alternativen bei anderen Shops</summary>
+<div class="scroll"><table>
+<tr><th>Shop</th><th>Preis</th><th>Hinweis</th></tr>
+<tr><td>Amazon.de</td><td class="n">244,89 €</td><td>inkl. 7,29 € Amazon-Rabatt, Stand nicht datiert. Marktplatz-Angebote 252 bis 270 €</td></tr>
+<tr><td>Mindfactory</td><td class="n">249,00 €</td><td>+8,90 € Versand, lagernd</td></tr>
+<tr><td>Office Partner</td><td class="n">256,90 €</td><td>zurzeit nicht lieferbar</td></tr>
+<tr><td>notebooksbilliger.de</td><td class="n">269,00 €</td><td>+8,99 € Versand</td></tr>
+<tr><td>Alternate</td><td class="n">277,00 €</td><td>Versand ab 7,99 €</td></tr>
+<tr><td>eBay</td><td class="n">–</td><td><a href="https://www.ebay.de/sch/i.html?_nkw=Kioxia+Exceria+Basic+2TB+LSF10Z002TG8&amp;LH_ItemCondition=1000" rel="noopener" target="_blank">Neuware ansehen</a>. Manche Angebote verlangen hohe Versandkosten aus dem Ausland.</td></tr>
+</table></div></details>
+</div>
+
+<div class="card item">
+<input type="checkbox" class="sel" data-price="43.90" checked aria-label="Light Wings LX Dreierpack in die Summe einrechnen">
+<div><h3>be quiet! Light Wings LX, 3er-Pack</h3><p class="spec">120 mm, PWM, ARGB, weiß (High-Speed)</p></div>
+<div class="price"><b>43,90 €</b><s>statt 54,90 €</s></div>
+<div class="meta"><span class="pill ok">Sofort verfügbar</span></div>
+<p class="notes">Die schwarze Variante führt Alternate auch, dort konnte ich keinen Preis auslesen.</p>
+<details><summary>Alternativen bei anderen Shops (schwarz, BL121)</summary>
+<div class="scroll"><table>
+<tr><th>Shop</th><th>Preis</th><th>Hinweis</th></tr>
+<tr><td>Amazon.de</td><td class="n">34,90 €</td><td>Angebot laut Preisvergleich, Verkäufer und Preis vor dem Kauf prüfen</td></tr>
+<tr><td>Preisvergleich</td><td class="n">ab 41,55 €</td><td>günstigster Preis über alle Händler</td></tr>
+<tr><td>Alternate</td><td class="n">43,90 €</td><td>weiße High-Speed-Variante, Versand ab 7,99 €</td></tr>
+<tr><td>Caseking</td><td class="n">47,90 €</td><td>schwarz, bis 1.600 U/min</td></tr>
+<tr><td>eBay</td><td class="n">–</td><td><a href="https://www.ebay.de/sch/i.html?_nkw=be+quiet+Light+Wings+LX+120mm+PWM+3er+BL121&amp;LH_ItemCondition=1000" rel="noopener" target="_blank">Neuware ansehen</a></td></tr>
+</table></div></details>
+</div>
+
+<h2 class="sec">Tastatur und Maus</h2>
+
+<div class="card item">
+<input type="checkbox" class="sel" data-price="69.90" checked aria-label="Sharkoon SGK55W in die Summe einrechnen">
+<div><h3>Sharkoon SKILLER SGK55W</h3><p class="spec">Gaming-Tastatur, weiß, 75 %, DE-Layout, Sharkoon Linear, Hot-Swap, Gasket-Mount, 2,4 GHz Funk und USB-C</p></div>
+<div class="price"><b>69,90 €</b><s>UVP 74,90 €</s></div>
+<div class="meta"><span class="pill ok">Sofort verfügbar</span><span class="pill">Preisvergleich ab ca. 69,85 €</span></div>
+<p class="notes">Kein Bluetooth, laut Test sonst eine sehr gute Tastatur für den Preis (Kunststoffgehäuse).</p>
+<details><summary>Alternativen</summary>
+<div class="scroll"><table>
+<tr><th>Produkt</th><th>Preis</th><th>Hinweis</th></tr>
+<tr><td>Sharkoon SKILLER SGK55W bei anderen Shops</td><td class="n">70 bis 72 €</td><td>Händlerangebote im Preisvergleich, teils mit Gratisversand</td></tr>
+<tr><td>Sharkoon SKILLER SGK50 S2 (weiß)</td><td class="n">79,90 €</td><td>bei Alternate, kabelgebunden, Gateron Yellow</td></tr>
+<tr><td>Sharkoon SKILLER SGK25</td><td class="n">unter 50 €</td><td>kabelgebunden, 75 %, Hot-Swap, ohne Gasket-Mount</td></tr>
+<tr><td>Anvil Native 75 %</td><td class="n">ca. 100 €</td><td>Funk und Bluetooth, Hot-Swap, Rapid-Trigger, laut GameStar ein Geheimtipp</td></tr>
+<tr><td>eBay</td><td class="n">–</td><td><a href="https://www.ebay.de/sch/i.html?_nkw=Sharkoon+SKILLER+SGK55W+wei%C3%9F&amp;LH_ItemCondition=1000" rel="noopener" target="_blank">Neuware ansehen</a></td></tr>
+</table></div></details>
+</div>
+
+<div class="card item">
+<input type="checkbox" class="sel" data-price="54.59" data-shop="other" checked aria-label="MCHOSE L7 Pro in die Summe einrechnen">
+<div><h3>MCHOSE L7 Pro</h3><p class="spec">Funk-Gaming-Maus, schwarz, 39 g, PixArt PAW3395, 8.000 Hz, 2,4 GHz, Bluetooth und Kabel</p></div>
+<div class="price"><b>54,59 €</b><small>Amazon.de, Lieferung kostenlos</small></div>
+<div class="meta"><span class="pill ok">Auf Lager</span><span class="pill">Bei Alternate nicht gefunden</span></div>
+<details><summary>Shops und Alternativen</summary>
+<div class="scroll"><table>
+<tr><th>Shop oder Produkt</th><th>Preis</th><th>Hinweis</th></tr>
+<tr><td>Hersteller-Shop MCHOSE</td><td class="n">53 €</td><td>Lieferzeit 7 bis 14 Tage, älterer Preisstand</td></tr>
+<tr><td>Amazon.de</td><td class="n">54,59 €</td><td>schwarz, Lieferung kostenlos</td></tr>
+<tr><td>Proshop.de</td><td class="n">54,90 €</td><td>schwarz, +2,99 € Versand, 1 bis 3 Werktage</td></tr>
+<tr><td>MCHOSE L7 Pro weiß</td><td class="n">ab 54,90 €</td><td>Proshop.de, bei Galaxus 64,27 €</td></tr>
+<tr><td>MCHOSE L7 Ultra</td><td class="n">–</td><td>Preis nicht geprüft. Gleiche Form, neuerer Sensor PAW3950 und größerer Akku</td></tr>
+<tr><td>Scyrox V6</td><td class="n">–</td><td>Preis in Deutschland nicht geprüft. PAW3950, kein Bluetooth, höheres Profil</td></tr>
+<tr><td>VXE R1 Pro</td><td class="n">–</td><td>Preis nicht geprüft. Symmetrische Form, sehr gute Leistung laut RTINGS</td></tr>
+<tr><td>Logitech G Pro X Superlight</td><td class="n">ca. 85 €</td><td>eBay-Händler, Neuware</td></tr>
+<tr><td>eBay</td><td class="n">–</td><td><a href="https://www.ebay.de/sch/i.html?_nkw=MCHOSE+L7+Pro&amp;LH_ItemCondition=1000" rel="noopener" target="_blank">Neuware ansehen</a></td></tr>
+</table></div></details>
+</div>
+
+<section class="total" aria-live="polite">
+<div class="row"><span>Zwischensumme (<span id="n">3</span> Artikel)</span><span id="sub">0,00 €</span></div>
+<div class="row"><span id="ppl">davon PayPal-Rabatt</span><span id="ppv">−10,00 €</span></div>
+<div class="row"><span>Versand Alternate ab</span><span>7,99 €</span></div>
+<div class="row big"><span>Gesamt ab</span><span id="tot">0,00 €</span></div>
+</section>
+
+<h2 class="sec">Preisverlauf</h2>
+<div class="card">
+<h3 style="margin:0 0 4px;font-size:1.05rem">Light Base 600 LX (schwarz)</h3>
+<div class="legend"><span><i></i>Günstigster Preis im Vergleich</span><span><i class="o"></i>Alternate</span></div>
+<figure><svg class="ch" id="c1" viewBox="0 0 600 250" role="img" aria-label="Preisverlauf Light Base 600 LX"></svg>
+<figcaption>Der günstigste Preis lag im September und Oktober bei etwa 120 €, seit November bei etwa 130 €. Alternate liegt mit 129,90 € gleichauf, mit PayPal-Aktion bei 119,90 €.</figcaption></figure>
+</div>
+<div class="card">
+<h3 style="margin:0 0 4px;font-size:1.05rem">Kioxia Exceria Basic 2 TB</h3>
+<div class="legend"><span><i></i>Günstigster Preis im Vergleich</span><span><i class="o"></i>Alternate</span></div>
+<figure><svg class="ch" id="c2" viewBox="0 0 600 250" role="img" aria-label="Preisverlauf Kioxia Exceria Basic 2 TB"></svg>
+<figcaption>Der günstigste Preis stieg seit September um etwa 12 €. Alternate blieb bei 277,00 € und liegt damit rund 28 € über dem Bestpreis.</figcaption></figure>
+</div>
+<div class="card">
+<h3 style="margin:0 0 4px;font-size:1.05rem">Aufpreis bei Alternate</h3>
+<div class="legend"><span><i style="background:var(--warn)"></i>Alternate ist teurer</span><span><i style="background:var(--good)"></i>Alternate ist günstiger</span></div>
+<figure><svg class="ch" id="c3" viewBox="0 0 600 230" role="img" aria-label="Aufpreis bei Alternate gegenüber dem günstigsten gefundenen Preis"></svg>
+<figcaption>Unterschied zwischen dem Alternate-Preis und dem günstigsten gefundenen Preis anderer Shops. Nur bei der SSD lohnt sich ein anderer Shop deutlich (Amazon.de 244,89 €, Mindfactory 249,00 € plus Versand). Die Maus führt Alternate nicht. Bei den Lüftern weicht die günstigste Variante in der Farbe ab.</figcaption></figure>
+</div>
+<script>
+(function(){
+var rows=[['Gehäuse (ohne PayPal-Aktion)',129.90-129.89],['Gehäuse (mit PayPal-Aktion)',119.90-129.89],['SSD Exceria Basic 2 TB',277.00-244.89],['Lüfter 3er-Pack',43.90-41.55],['Tastatur SGK55W',69.90-69.85]];
+var W=600,L=190,R=70,T=14,rh=40,mn=-15,mx=40,svg=document.getElementById('c3'),out='';
+function X(v){return L+(v-mn)/(mx-mn)*(W-L-R);}
+function f(v){var s=Math.abs(v).toFixed(2).replace('.',',')+' €';return (v<0?'−':'+')+s;}
+var z=X(0);
+rows.forEach(function(r,i){var y=T+i*rh,v=r[1],x=X(v),w=Math.max(Math.abs(x-z),2);
+out+='<text x="0" y="'+(y+19)+'">'+r[0]+'</text>';
+out+='<rect x="'+(v<0?x:z)+'" y="'+y+'" width="'+w+'" height="26" rx="3" style="fill:var(--'+(v<0?'good':'warn')+')"/>';
+out+='<text class="t1" x="'+(v<0?x-6:z+w+6)+'" y="'+(y+18)+'" text-anchor="'+(v<0?'end':'start')+'">'+f(v)+'</text>';});
+out+='<line class="g" x1="'+z+'" x2="'+z+'" y1="'+(T-6)+'" y2="'+(T+rows.length*rh-8)+'"/>';
+svg.innerHTML=out;
+})();
+</script>
+
+<p class="sub">Für die Lüfter fand ich keine verlässlichen Preisdaten aus diesem Jahr, deshalb gibt es dafür kein Verlaufsdiagramm.</p>
+
+<footer>Preise inkl. MwSt. Die Verlaufspunkte stammen aus einzelnen Preisvergleich-Momentaufnahmen (günstigster Händlerpreis am jeweiligen Tag), keine lückenlose Kurve. Preise und Verfügbarkeit ändern sich schnell, bitte vor der Bestellung im Shop prüfen.</footer>
+</main>
+<script>
+(function(){
+var boxes=document.querySelectorAll('.sel'),pp=document.getElementById('pp');
+function fmt(v){return v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';}
+function calc(){
+var s=0,n=0,disc=0,alt=0;
+boxes.forEach(function(b){if(b.checked){s+=parseFloat(b.dataset.price);n++;if(b.dataset.shop!=='other')alt++;if(pp.checked&&b.dataset.pp)disc+=parseFloat(b.dataset.pp);}});
+var net=s-disc;
+document.getElementById('n').textContent=n;
+document.getElementById('sub').textContent=fmt(s);
+document.getElementById('ppv').textContent=disc?'−'+fmt(disc):'0,00 €';
+document.getElementById('tot').textContent=fmt(n?net+(alt?7.99:0):0);
+document.getElementById('p1').textContent=fmt(pp.checked?119.90:129.90);
+document.getElementById('p1n').style.display=pp.checked?'block':'none';
+}
+boxes.forEach(function(b){b.addEventListener('change',calc);});
+pp.addEventListener('change',calc);
+calc();
+
+function lab(d){var a=d.split('-');return a[2]+'.'+a[1]+'.';}
+function draw(id,main,alt,ymin,ymax){
+var W=600,H=250,L=44,R=20,T=18,B=34,svg=document.getElementById(id),ts=[],out='';
+main.concat(alt).forEach(function(p){ts.push(+new Date(p[0]));});
+var x0=Math.min.apply(null,ts),x1=Math.max.apply(null,ts);
+function X(d){return L+(+new Date(d)-x0)/(x1-x0)*(W-L-R);}
+function Y(v){return T+(ymax-v)/(ymax-ymin)*(H-T-B);}
+for(var i=0;i<=4;i++){var v=ymin+(ymax-ymin)*i/4,y=Y(v);out+='<line class="g" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(v)+' €</text>';}
+var shown=-100,dates=main.concat(alt).map(function(p){return p[0];}).filter(function(d,i,a){return a.indexOf(d)===i;}).sort();
+dates.forEach(function(d){var x=X(d);if(x-shown>40){out+='<text x="'+x+'" y="'+(H-10)+'" text-anchor="middle">'+lab(d)+'</text>';shown=x;}});
+out+='<polyline class="l1" points="'+main.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'"/>';
+main.forEach(function(p){out+='<circle class="d1" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4"/><text class="t1" x="'+X(p[0])+'" y="'+(Y(p[1])-9)+'" text-anchor="middle">'+p[1].toFixed(2).replace('.',',')+'</text>';});
+alt.forEach(function(p){out+='<circle class="d2" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5"/><text class="t2" x="'+X(p[0])+'" y="'+(Y(p[1])+19)+'" text-anchor="'+(X(p[0])>W-60?'end':'middle')+'">'+p[1].toFixed(2).replace('.',',')+'</text>';});
+svg.innerHTML=out;
+}
+draw('c1',[['2026-09-04',119.89],['2026-10-22',119.88],['2026-11-04',129.88],['2026-11-10',129.89]],[['2026-11-27',129.90],['2026-11-27',119.90]],110,140);
+draw('c2',[['2026-09-05',236.90],['2026-10-23',243.99],['2026-10-28',249.00],['2026-11-24',249.00]],[['2026-11-11',277.00],['2026-11-27',277.00]],230,280);
+})();
+</script>
+</body>
+</html>
